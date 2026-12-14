@@ -12,12 +12,12 @@ Expect 2.5 mm and 0° on synthetic data. See [all four metrics](METRICS.md) and 
 
 ## Inspect the public data
 
-Download DatasetB_BAPES_val.zip from [Zenodo 20752651](https://zenodo.org/records/20752651) into a separate data directory. Run the following there. Keep the original archive name. The checksum detects incomplete downloads. It does not authenticate the publisher.
+Download DatasetA_7DOF_train.zip from [Zenodo 20752651](https://zenodo.org/records/20752651) into a separate data directory. Run the following there. Keep the original archive name. The checksum detects incomplete downloads. It does not authenticate the publisher.
 
 ```sh
-lask verify DatasetB_BAPES_val.zip
-unzip DatasetB_BAPES_val.zip
-lask audit DatasetB_BAPES_val --require-video
+lask verify DatasetA_7DOF_train.zip
+unzip DatasetA_7DOF_train.zip
+lask audit DatasetA_7DOF_train --require-video
 ```
 
 `--require-video` checks presence and nonzero length only. Audit reports JSON to stdout. Use `--strict` for exit 1 on warnings. A broken file or invalid argument exits 2. Even original data can have warnings. Investigate before excluding rows.
@@ -33,18 +33,20 @@ These counts include repeated indices. For example, A has 669 extra rows with a 
 ```python
 from lask_tools import Cohort
 
-cohort = Cohort("DatasetB_BAPES_val")
-trial = "Industry_Trial24"
-sample = cohort.sample(trial, 600)
+cohort = Cohort("DatasetA_7DOF_train")
+trial = "Trial3"
+sample = cohort.sample(trial, 800)
 print(sample.frame, sample.seconds)
 annotations = cohort.keyframes(trial)
 for name, pose in sample.tools.items():
-    tool = annotations.tool(600, name)
+    tool = annotations.tool(800, name)
     print(name, pose.xyz_mm, pose.rotation, pose.usable)
     print(tool["visibility"], tool["polygon"].shape, tool["ee_tip"])
 ```
 
-This reproduces the keyframe in the [interactive viewer](https://laskchallenge.org/tasks). The video excerpt starts at source frame 504 and runs at 24 fps. Frame 600 is four seconds into the excerpt. Read acquisition time from the CSV separately.
+Compare the tracker values with [frame 800 in the interactive viewer](https://laskchallenge.org/tasks?frame=800). Expect 60.962891 seconds on the acquisition clock (rounded) and left tracker XYZ of −107.00, −37.18 and −236.96 mm. The site plays original frames 794–923 at 13 fps. Index into this excerpt with `frame - 794`. Use the source frame number when reading the CSV or NPZ.
+
+The original NPZ holds sparse tool polygons. The viewer also shows [separate challenge annotations](https://laskchallenge.org/data#example) with visible object contours, independent gesture labels and directed relations. An apparent grasp can be a candidate. Do not infer confirmed contact from a gesture, overlap or support change. The overall mean is a whole-trial measure. Never treat it as a score for an individual frame or transfer.
 
 - `Cohort.trials[trial]` keeps all rows in acquisition order. `sample` and `tool` require unique matches. Use `tool_at(i, name)` for a specific annotation row.
 - `seconds` converts C's milliseconds to seconds. A and B use tool1 and tool2, quaternion order wxyz and a relative jaw signal. C uses fenestrated and curved, q0…q3 and no jaw channel. Confirm the channel and coordinate convention before comparing across cohorts. The tracker values require calibration for camera-frame evaluation.
