@@ -23,6 +23,16 @@ metadata.
 
 ## Start here
 
+[Load a frame and audit a ZIP](docs/QUICKSTART.md) · [Score four tasks](docs/METRICS.md) · [Instructions for AI agents](AGENTS.md) · [Participant website](https://laskchallenge.org/)
+
+```sh
+python -m pip install -e .
+lask score pose examples/pose.ref.json examples/pose.pred.json
+```
+
+The examples use synthetic data and run without downloading recordings. The Python package reads public version 1.0 and provides development metrics. Official evaluation is separate.
+
+
 - [Dataset guide](docs/DATASET.md)
 - [Quantitative analysis](docs/ANALYSIS.md)
 - [Motion feature definitions](docs/FEATURES.md)

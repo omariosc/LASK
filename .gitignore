@@ -49,3 +49,12 @@ paper/figures/*
 !paper/figures/fig8_jaw_voltage_analysis.png
 !paper/figures/fig21_cohort_effect_forest.png
 !paper/figures/fig23_continuous_performance_validation.png
+
+*.egg-info/
+build/
+dist/
+*.npz
+*.mp4
+*.zip
+Dataset*/
+.local/

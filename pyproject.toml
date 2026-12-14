@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lask-tools"
+version = "0.1.0"
+description = "Read the LASK v1.0 release and evaluate local development predictions"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.scripts]
+lask = "lask_tools.cli:main"
+
+[tool.setuptools]
+packages = ["lask_tools"]

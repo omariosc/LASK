@@ -1,0 +1,32 @@
+{
+  "a/0": {
+    "shape": [
+      3,
+      4
+    ],
+    "nodes": {
+      "g": {
+        "class": "grasper",
+        "pixels": [
+          0,
+          1,
+          2
+        ]
+      },
+      "p": {
+        "class": "peg",
+        "pixels": [
+          3,
+          7
+        ]
+      }
+    },
+    "edges": [
+      [
+        "g",
+        "holds",
+        "p"
+      ]
+    ]
+  }
+}
